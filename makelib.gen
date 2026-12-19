@@ -58,12 +58,12 @@ ifeq ($(BUILD_TYPE),debug)
 	AFLAGS_LIB := -x assembler-with-cpp -Wa,--register-prefix-optional,--bitwise-or $(FLAGS_LIB)
 else ifeq ($(BUILD_TYPE),asm)
 	# asm
-	FLAGS_LIB := $(DEFAULT_FLAGS_LIB) -O3 -fuse-linker-plugin -fno-web -fno-gcse -fno-tree-loop-ivcanon -fomit-frame-pointer
+	FLAGS_LIB := $(DEFAULT_FLAGS_LIB) -O3 -fuse-linker-plugin -fno-web -fno-gcse -fno-tree-loop-ivcanon -fno-ivopts -fno-store-merging -fomit-frame-pointer
 	CFLAGS_LIB := $(FLAGS_LIB)
 	AFLAGS_LIB := -x assembler-with-cpp -Wa,--register-prefix-optional,--bitwise-or $(FLAGS_LIB)
 else
 	# release
-	FLAGS_LIB := $(DEFAULT_FLAGS_LIB) -O3 -fuse-linker-plugin -fno-web -fno-gcse -fno-tree-loop-ivcanon -fomit-frame-pointer -flto -flto=auto -ffat-lto-objects
+	FLAGS_LIB := $(DEFAULT_FLAGS_LIB) -O3 -fuse-linker-plugin -fno-web -fno-gcse -fno-tree-loop-ivcanon -fno-ivopts -fno-store-merging -fomit-frame-pointer -flto -flto=auto -ffat-lto-objects
 	CFLAGS_LIB := $(FLAGS_LIB)
 	AFLAGS_LIB := -x assembler-with-cpp -Wa,--register-prefix-optional,--bitwise-or $(FLAGS_LIB)
 endif
